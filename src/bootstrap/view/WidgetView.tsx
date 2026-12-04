@@ -12,8 +12,12 @@ export const WidgetView = ({ contract, bootstrap }: Props) => {
 
     if (!config) return null;
 
-    return <ConfigStateProvider settings={config?.settings?.theme}>
-        <MegamenuContent items={config?.data.items} theme={config.settings?.theme} />
-    </ConfigStateProvider>
+    return (
+        <nav className="megamenu-static-view">
+            <ConfigStateProvider settings={config.settings?.theme}>
+                <MegamenuContent items={config.data.items} theme={config.settings?.theme} />
+            </ConfigStateProvider>
+        </nav>
+    );
 };
 
