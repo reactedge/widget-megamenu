@@ -1,6 +1,6 @@
-import {readWidgetConfig} from "../config/Config.ts";
-import {MegamenuContent} from "../../components/MobileMegamenu/MenuContent.tsx";
-import {ConfigStateProvider} from "../../state/Config/ConfigStateProvider.tsx";
+import { readWidgetConfig } from "../config/Config.ts";
+import { MegamenuContent } from "../../components/MobileMegamenu/MenuContent.tsx";
+import { ConfigStateProvider } from "../../state/Config/ConfigStateProvider.tsx";
 
 type Props = {
     contract: unknown;
@@ -13,7 +13,16 @@ export const WidgetView = ({ contract, bootstrap }: Props) => {
     if (!config) return null;
 
     return <ConfigStateProvider settings={config?.settings?.theme}>
-        <MegamenuContent items={config?.data.items} theme={config.settings?.theme} />
+        <button
+            className="menu-toggle"
+            aria-expanded={false}
+            aria-controls="mobile-menu"
+        >
+            ☰
+        </button>
+        <div className="ssr-content">
+            <MegamenuContent items={config?.data.items} theme={config.settings?.theme} />
+        </div>
     </ConfigStateProvider>
 };
 
