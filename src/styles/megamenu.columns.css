@@ -4,12 +4,12 @@
 }
 
 .megamenu-col__title {
-    font-family: var(--nav-font-family);
-    font-size: var(--nav-font-size);
+    font-family: var(--nav-font-family, inherit);
+    font-size: var(--nav-font-size, 22px);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     margin-bottom: var(--nav-margin-bottom);
-    color: var(--nav-color);
+    color: var(--nav-color, #211f1d);
     padding-left: 10px;
 }
 
