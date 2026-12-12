@@ -13,7 +13,7 @@
 }
 
 .cta-link:hover {
-    background: var(--cta-bg-hover);
+    background: var(--cta-bg-hover, #7b263d);
 }
 
 .cta-link__label {

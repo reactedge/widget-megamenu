@@ -1,33 +1,33 @@
 .parent-item,
 .parent-link {
     text-decoration: none;
-    color: var(--nav-color);
+    color: var(--nav-color, #211f1d);
 }
 
 .parent-item {
     position: relative;
     cursor: pointer;
-    color: var(--nav-color);
+    color: var(--nav-color, #211f1d);
 }
 
 .parent-label {
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    color: var(--nav-color);
-    font-size: var(--nav-font-size);
+    color: var(--nav-color, #211f1d);
+    font-size: var(--nav-font-size, 22px);
     border-bottom: 2px solid transparent;
     white-space: nowrap;
 }
 
 .parent-label.is-active {
     border-bottom: var(--parent-border-active);
-    border-bottom: 2px solid var(--cta-bg-hover);
+    border-bottom: 2px solid var(--cta-bg-hover, #7b263d);
 }
 
 .parent-label.is-breadcrumb {
     border-bottom: var(--parent-border-breadcrumb);
-    border-bottom: 1px solid var(--cta-bg-hover);
+    border-bottom: 1px solid var(--cta-bg-hover, #7b263d);
 }
 
 .parent-arrow {

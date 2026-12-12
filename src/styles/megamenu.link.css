@@ -4,11 +4,11 @@
     padding: 10px;
     margin-bottom: var(--nav-margin-bottom);
 
-    font-family: var(--nav-font-family);
-    font-size: var(--nav-font-size);
-    line-height: var(--nav-line-height);
+    font-family: var(--nav-font-family, inherit);
+    font-size: var(--nav-font-size, 22px);
+    line-height: var(--nav-line-height, 1.4);
     font-weight: 400;
-    color: var(--nav-color);
+    color: var(--nav-color, #211f1d);
     text-decoration: none;
 }
 
@@ -20,7 +20,7 @@
     bottom: 6px;
 
     height: 1px;
-    background-color: var(--cta-bg-hover);
+    background-color: var(--cta-bg-hover, #7b263d);
 
     transform: scaleX(0);
     transform-origin: right;
