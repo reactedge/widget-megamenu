@@ -3,9 +3,8 @@ import type {MegaMenuProps} from "../../domain/megamenu.types.ts";
 import {useConfigState} from "../../state/Config/useConfigState.ts";
 import {Loading} from "../Loading.tsx";
 import {getMenuType, resolveDropdownLayout} from "../../lib/layout-resolver.ts";
+import {MenuDropdown} from "../Megamenu/MenuDropdown.tsx";
 import {MenuItem} from "../MenuItem.tsx";
-import {MenuTile} from "../Megamenu/MenuTile.tsx";
-import {MenuLevelTwo} from "../Megamenu/MenuLevelTwo.tsx";
 
 export function MegamenuContent({ items, loading = false }: MegaMenuProps) {
     const [activeId, setActiveId] = useState<string | null>(null);
@@ -39,31 +38,7 @@ export function MegamenuContent({ items, loading = false }: MegaMenuProps) {
                             hasSubmenu={hasSubmenu}
                         />
 
-                        {menuType !== "none" && (
-                            <div className="megamenu-dropdown">
-                                {menuType === "simple-list" &&
-                                    level1.children!.map(child => (
-                                        <MenuItem key={child.id} item={child}/>
-                                    ))}
-
-                                {menuType === "simple-tiles" && (
-                                    <div className="megamenu-tiles">
-                                        {level1.children?.map(item => (
-                                            <MenuTile key={item.id} item={item}/>
-                                        ))}
-                                    </div>
-                                )}
-
-                                {menuType === "complex" &&
-                                    level1.children!.map(level2 => (
-                                        <MenuLevelTwo
-                                            key={level2.id}
-                                            label={level2.label}
-                                            children={level2.children}
-                                        />
-                                    ))}
-                            </div>
-                        )}
+                        {hasSubmenu && <MenuDropdown item={level1} type={menuType} />}
                     </div>
                 );
             })}

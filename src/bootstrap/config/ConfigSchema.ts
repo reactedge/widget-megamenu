@@ -13,29 +13,45 @@ const ThemeSchema = z.object({
 }).strict();
 
 
-const MenuItemSchema: z.ZodType<NavItem> =
-    z.lazy(() =>
-        z.object({
-            id: z.string(),
-            label: z.string(),
-            url: z.string(),
-            image: z.string().nullable().optional().default(null),
-            children: z.array(
-                MenuItemSchema
-            ),
-            meta: z.object({
-                type: z.enum(['link', 'cta', 'banner']).optional(),
-                icon: z.enum(['arrow', 'external']).optional(),
-            }).optional().default({})
-        }).strict()
-    );
+const LinkSchema = z.object({
+    id: z.string(),
+    label: z.string(),
+    url: z.string(),
+    image: z.string().nullable().optional().default(null),
+    meta: z.object({
+        type: z.enum(['link', 'cta', 'banner']).optional(),
+        icon: z.enum(['arrow', 'external']).optional(),
+    }).optional().default({})
+}).strict();
+
+const MenuItemSchema: z.ZodType<NavItem> = z.lazy(() =>
+    LinkSchema.extend({ children: z.array(MenuItemSchema) })
+);
+
+const ImageNodeSchema = z.object({
+    image: z.object({
+        src: z.string().trim().min(1),
+        alt: z.string(),
+        position: z.enum(['left', 'right']),
+        href: z.string().trim().min(1).optional(),
+        label: z.string().trim().min(1).optional()
+    }).strict()
+}).strict();
+
+const TopLevelItemSchema = LinkSchema.extend({
+    children: z.array(z.union([MenuItemSchema, ImageNodeSchema]))
+}).transform(({children, ...item}) => {
+    const links = children.filter(child => 'id' in child);
+    if (links.length === children.length) return {...item, children: links};
+
+    const dropdownImages = children.flatMap(child => 'id' in child ? [] : [child.image]);
+    return {...item, children: links, dropdownImages};
+});
 
 export const WidgetConfigSchema =
     z.object({
         data: z.object({
-            items: z.array(
-                MenuItemSchema
-            )
+            items: z.array(TopLevelItemSchema)
         }).strict(),
 
         settings: z.object({

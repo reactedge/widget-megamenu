@@ -1,6 +1,6 @@
 
 export interface MegaMenuDataConfig {
-    readonly items: NavItem[];
+    readonly items: TopLevelItem[];
 }
 
 export type MegaMenuSettingsConfig = {
@@ -17,7 +17,7 @@ export type MenuType =
     | "complex";
 
 export type MegaMenuProps = {
-    items: NavItem[] | undefined;
+    items: TopLevelItem[] | undefined;
     loading?: boolean;
     theme: MegaMenuSettingsConfig | undefined
 };
@@ -33,3 +33,15 @@ export type NavItem = {
         icon?: "arrow" | "external" | undefined
     }
 }
+
+export type DropdownImage = {
+    src: string;
+    alt: string;
+    position: "left" | "right";
+    href?: string | undefined;
+    label?: string | undefined;
+};
+
+export type TopLevelItem = NavItem & {
+    dropdownImages?: DropdownImage[];
+};
