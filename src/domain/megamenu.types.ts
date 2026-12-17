@@ -1,3 +1,5 @@
+import type { NavItem } from "../../api/types/ssr.js";
+export type { NavItem };
 
 export interface MegaMenuDataConfig {
     readonly items: NavItem[];
@@ -21,15 +23,3 @@ export type MegaMenuProps = {
     loading?: boolean;
     theme: MegaMenuSettingsConfig | undefined
 };
-
-export type NavItem = {
-    id: string
-    label: string
-    url: string
-    image: string | null
-    children: NavItem[]
-    meta?: {
-        type?: "link" | "cta" | "banner" | undefined
-        icon?: "arrow" | "external" | undefined
-    }
-}
