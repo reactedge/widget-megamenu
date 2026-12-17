@@ -32,3 +32,7 @@ adapter CSS publishing step and Megamenu component. Installation runs no scripts
 From `widgets/megamenu`, run `npm run test:package` to build in `dist/npm`
 and check the exports and npm file list. Run `npm pack ./dist/npm`
 to create the tarball. The source project remains private.
+
+## Typed imports
+
+Use the named `Widget` export from `@reactedge/megamenu` for mounting and `WidgetComponent` from `@reactedge/megamenu/ssr` for the preview. Both entries include TypeScript declarations. Build from the platform checkout with the shared npm package preset.
