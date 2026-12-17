@@ -1,12 +1,22 @@
 import type { ReactElement } from "react";
 
-export interface MenuItem {
+/** Validated menu node. The schema normalises missing images to null. */
+export type NavItem = {
   id: string;
   label: string;
   url: string;
-  image?: string | null;
+  image: string | null;
+  children: NavItem[];
+  meta?: {
+    type?: "link" | "cta" | "banner" | undefined;
+    icon?: "arrow" | "external" | undefined;
+  };
+};
+
+/** Bootstrap data may omit images at any depth. */
+export interface MenuItem extends Omit<NavItem, "image" | "children"> {
+  image?: NavItem["image"];
   children: MenuItem[];
-  meta?: { type?: "link" | "cta" | "banner"; icon?: "arrow" | "external" };
 }
 
 export interface PreviewProps {

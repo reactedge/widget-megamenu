@@ -9,7 +9,14 @@ const id = checkNpmPackage({ css: true });
 assert.equal(typeof Widget, "function");
 assert.equal(typeof WidgetComponent, "function");
 
-const props = { contract: { settings: { theme: {} } }, bootstrap: [{ id: "1", label: "Guides", url: "/guides", children: [] }] };
+const props = {
+  contract: { settings: { theme: {} } },
+  bootstrap: [{
+    id: "1", label: "Guides", url: "/guides",
+    children: [{ id: "2", label: "Lessons", url: "/lessons", children: [] }],
+  }],
+};
 const html = renderToStaticMarkup(createElement(Preview, props));
 assert.match(html, /Guides/);
+assert.match(html, /Lessons/);
 assert.ok(html.includes(`reactedge-${id}`));
