@@ -44,7 +44,8 @@ Add an image node alongside the links in a top-level item's `children` array in 
 }
 ```
 
-Set `position` to `left` or `right` to flank a list, tile grid or multi-column dropdown on desktop and mobile.
+Set `position` to `left` or `right` to flank a list, tile grid or multi-column dropdown on desktop.
+At viewport widths of 768px or less, `left` images appear above the menu options and `right` images appear below them.
 The host serves the image at `src`. Include `alt` for the image. An optional `href` makes it clickable and `label` provides the link's accessible name.
 Each side can hold multiple images in array order. Regular links still accept a string `image` for their tile thumbnail.
 

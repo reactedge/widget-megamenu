@@ -75,6 +75,10 @@
         padding: 12px 10px;
     }
 
+    .megamenu-item.is-active > .megamenu-dropdown {
+        flex-direction: column;
+    }
+
     .megamenu-options .megamenu-col {
         min-width: 0;
     }
