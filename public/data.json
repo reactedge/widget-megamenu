@@ -25,6 +25,15 @@
                 "url": "/karissa-v-neck-tee",
                 "image": null,
                 "children": []
+            },
+            {
+                "image": {
+                    "src": "/media/navigation/solar-installation.webp",
+                    "alt": "Solar panels installed on a house in Dorset",
+                    "position": "left",
+                    "href": "/products-we-install",
+                    "label": "Explore the products we install"
+                }
             }
         ]
     },
