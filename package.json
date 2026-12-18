@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build",
     "build:ssr": "vite build -c vite.npm.config.ts",
     "analyze": "ANALYZE=true vite build",
+    "test": "tsx --tsconfig tsconfig.app.json --test tests/*.test.ts",
     "lint": "eslint .",
     "preview": "vite preview",
     "build:package": "node ../../packages/widget-build/shared-resources/widget-preset/packageWidget.mjs",
