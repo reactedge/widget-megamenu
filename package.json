@@ -1,7 +1,8 @@
 {
   "name": "widget-megamenu",
   "private": true,
-  "version": "1.0.5",
+  "version": "1.0.6",
+  "description": "ReactEdge MegaMenu widget",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,7 +11,9 @@
     "analyze": "ANALYZE=true vite build",
     "test": "tsx --tsconfig tsconfig.app.json --test tests/*.test.ts",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:package": "node ../../packages/widget-build/shared-resources/widget-preset/packageWidget.mjs",
+    "test:package": "npm run build:package && node scripts/test-package.mjs"
   },
   "dependencies": {
     "zod": "^4.4.3"

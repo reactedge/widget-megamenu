@@ -1,3 +1,5 @@
+import type { NavItem } from "../../api/types/ssr.js";
+export type { NavItem };
 
 export interface MegaMenuDataConfig {
     readonly items: TopLevelItem[];
