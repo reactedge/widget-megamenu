@@ -34,7 +34,7 @@ export function readWidgetConfig(
     activity?: WidgetActivity
 ): WidgetConfig {
     try {
-        const effectiveContract = bootstrap == null ? contract : {
+        const effectiveContract = {
             ...(contract as object),
             data: {
                 items: bootstrap

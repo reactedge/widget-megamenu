@@ -1,4 +1,4 @@
-import type {MegaMenuSettingsConfig, MenuType, TopLevelItem} from "../domain/megamenu.types.ts";
+import type {MegaMenuSettingsConfig, MenuType, NavItem} from "../domain/megamenu.types.ts";
 
 export function resolveDropdownLayout(
     categoryUrl: string | undefined,
@@ -7,8 +7,8 @@ export function resolveDropdownLayout(
     if (!categoryUrl || config === undefined) return "list";
 
     try {
-        // 1. Parse absolute URLs and relative menu paths
-        const url = new URL(categoryUrl, "https://menu.invalid");
+        // 1. Parse URL (handles absolute URLs)
+        const url = new URL(categoryUrl);
 
         // 2. Extract last segment
         const segments = url.pathname.split("/").filter(Boolean);
@@ -25,17 +25,17 @@ export function resolveDropdownLayout(
 
         return config?.dropdownLayouts?.[key] ?? "list";
     } catch {
-        // fallback if URL parsing fails
+        // fallback if URL parsing fails (e.g. already a path)
         return "list";
     }
 }
 
 export function getMenuType(
-    level1: TopLevelItem,
+    level1: NavItem,
     layout: "list" | "tiles"
 ): MenuType {
     const hasChildren = !!level1.children?.length;
-    if (!hasChildren) return level1.dropdownImages?.length ? "simple-list" : "none";
+    if (!hasChildren) return "none";
 
     const hasGrandChildren = level1.children!.some(
         child => child.children && child.children.length > 0

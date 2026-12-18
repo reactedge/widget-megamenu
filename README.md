@@ -28,27 +28,6 @@ The widget is designed for **isolation, determinism, and safe navigation evoluti
 
 ---
 
-## Dropdown images
-
-Add an image node alongside the links in a top-level item's `children` array in `public/data.json` or `data.items` when no bootstrap is supplied.
-
-```json
-{
-  "image": {
-    "src": "/media/navigation/solar-installation.webp",
-    "alt": "Solar panels installed on a house in Dorset",
-    "position": "right",
-    "href": "/products-we-install",
-    "label": "Explore the products we install"
-  }
-}
-```
-
-Set `position` to `left` or `right` to flank a list, tile grid or multi-column dropdown on desktop.
-At viewport widths of 768px or less, `left` images appear above the menu options and `right` images appear below them.
-The host serves the image at `src`. Include `alt` for the image. An optional `href` makes it clickable and `label` provides the link's accessible name.
-Each side can hold multiple images in array order. Regular links still accept a string `image` for their tile thumbnail.
-
 ## Embedding Contract
 
 The widget is delivered as a standalone JavaScript file and exposed via a custom element.
