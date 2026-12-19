@@ -2,6 +2,13 @@
   "id": "megamenu",
   "widget": "megamenu",
   "description": "Displays hierarchical Magento category navigation with configurable presentation and category layouts.",
+  "useCases": [
+    "The navigation menu displays top-level items from the active menu",
+    "Hovering over a parent menu item reveals its submenu and moving away hides it",
+    "The mobile menu opens with its toggle and closes with Escape",
+    "The navigation menu shows the configured call to action and destination",
+    "The navigation menu highlights the current link and its parent"
+  ],
   "exampleContract": {
     "runtime": {
       "platform": "magento"

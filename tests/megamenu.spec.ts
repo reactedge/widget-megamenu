@@ -16,12 +16,12 @@ test.describe("Active menu", () => {
         menu = await openMenu(page);
     });
 
-    test("renders top-level links from the active menu", async () => {
+    test("The navigation menu displays top-level items from the active menu", async () => {
         await expect(menu.locator(".megamenu-item").first()).toBeVisible();
         await expect(menu.locator(".megamenu-item").first()).toHaveText(/\S/);
     });
 
-    test("hovering a parent reveals its submenu and leaving closes it", async ({page}) => {
+    test("Hovering over a parent menu item reveals its submenu and moving away hides it", async ({page}) => {
         const parent = menu.locator(".megamenu-item").filter({has: page.locator(".has-submenu")}).first();
         const dropdown = parent.locator(".megamenu-dropdown");
         await expect(dropdown).toBeHidden();
@@ -35,7 +35,7 @@ test.describe("Active menu", () => {
     test.describe("Mobile", () => {
         test.use({viewport: {width: 375, height: 800}});
 
-        test("mobile menu opens and closes with Escape", async ({page}) => {
+        test("The mobile menu opens with its toggle and closes with Escape", async ({page}) => {
             const toggle = menu.locator(".menu-toggle");
             await expect(toggle).toHaveAttribute("aria-expanded", "false");
             await toggle.click();
@@ -62,13 +62,13 @@ test.describe("Bootstrap menu contracts", () => {
         menu = await openMenu(page);
     });
 
-    test("renders the configured call to action", async () => {
+    test("The navigation menu shows the configured call to action and destination", async () => {
         const cta = menu.locator("a.cta-link");
         await expect(cta).toHaveText("Word Editor");
         await expect(cta).toHaveAttribute("href", "/word-editor");
     });
 
-    test("marks the matching child and its parent as the current breadcrumb", async () => {
+    test("The navigation menu highlights the current link and its parent", async () => {
         await expect(menu.locator(".parent-label.is-breadcrumb")).toContainText("Hero Product");
         await expect(menu.locator("a.link.in-breadcrumb")).toHaveText("Tiled Gallery");
     });
