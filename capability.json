@@ -1,7 +1,7 @@
 {
   "id": "megamenu",
   "widget": "megamenu",
-  "description": "Displays hierarchical Magento category navigation with configurable presentation and category layouts.",
+  "description": "Lets visitors explore nested navigation links and identify the current page and its parent.",
   "useCases": [
     "The navigation menu displays top-level items from the active menu",
     "Hovering over a parent menu item reveals its submenu and moving away hides it",
