@@ -1,13 +1,24 @@
 {
   "id": "megamenu",
   "widget": "megamenu",
-  "description": "Lets visitors explore nested navigation links and identify the current page and its parent.",
+  "description": "Provide hierarchical website navigation with configurable submenu layouts, promotional images and calls to action.",
   "useCases": [
-    "The navigation menu displays top-level items from the active menu",
-    "Hovering over a parent menu item reveals its submenu and moving away hides it",
-    "The mobile menu opens with its toggle and closes with Escape",
-    "The navigation menu shows the configured call to action and destination",
-    "The navigation menu highlights the current link and its parent"
+    "Display the top-level navigation items defined in the contract.",
+    "Allow visitors to reveal a submenu by hovering over its parent menu item and hide it when moving away on desktop.",
+    "Allow visitors to open and close the mobile navigation menu.",
+    "Allow visitors to explore nested menu levels on mobile.",
+    "Allow visitors to navigate to the configured destination when selecting a menu item without a submenu.",
+    "Display submenu items as a list of links when the layout preference is set to list or is unspecified in the contract.",
+    "Display submenu items as tiles with optional thumbnail images when the layout preference is set to tiles in the contract.",
+    "Display submenu items grouped under their respective headings when a third navigation level is present, regardless of the layout preference.",
+    "Display a submenu containing promotional images only when no navigation links are configured.",
+    "Display promotional images to the left or right of submenu items according to their position in the contract.",
+    "On mobile, display left-positioned promotional images above the submenu items and right-positioned images below them.",
+    "Allow visitors to follow the configured destination of a promotional image when a link is provided.",
+    "Display a menu item as a call to action when configured as such in the contract and allow visitors to follow its configured destination.",
+    "Highlight a top-level menu item when its destination matches the current page.",
+    "Highlight the active submenu link and its parent menu item when the current page matches the submenu link's destination.",
+    "Allow visitors to navigate the menu using the keyboard."
   ],
   "exampleContract": {
     "runtime": {

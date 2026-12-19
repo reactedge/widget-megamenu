@@ -1,65 +1,21 @@
 import type {NavItem} from "../domain/megamenu.types.ts";
 
-function normalisePath(
-    input: string,
-    origin?: string
-): string {
+function normalisePath(url: URL): string {
+    url.searchParams.delete("reactedge_debug");
+    const path = url.pathname.replace(/\/+$/, "") || "/";
+    return url.origin + path + url.search + url.hash;
+}
+
+export function isActiveItem(itemUrl: string | null): boolean {
+    if (!itemUrl || itemUrl.startsWith("#") || typeof window === "undefined") return false;
     try {
-        const base =
-            origin ?? 'http://localhost';
-
-        const url = new URL(input, base);
-
-        if (origin && url.origin === origin) {
-            return (
-                (url.pathname.replace(/\/+$/, '') || '/') +
-                url.search +
-                url.hash
-            );
-        }
-
-        if (!/^https?:/.test(input)) {
-            return (
-                (url.pathname.replace(/\/+$/, '') || '/') +
-                url.search +
-                url.hash
-            );
-        }
-
-        return input;
+        const current = new URL(window.location.href);
+        return normalisePath(new URL(itemUrl, current)) === normalisePath(current);
     } catch {
-        return input.replace(/\/+$/, '') || '/';
-    }
-}
-
-function isActiveItem(itemUrl: string | null, origin?: string): boolean {
-    if (!itemUrl) return false;
-
-    if (itemUrl === "#" || itemUrl.startsWith("#")) {
         return false;
     }
-
-    const currentPath =
-        origin ??  (typeof window !== "undefined"
-            ? window.location.href
-            : undefined);
-
-    if (currentPath === undefined) {
-        return false;
-    }
-
-    return normalisePath(itemUrl) === normalisePath(currentPath);
-}
-
-function hasActiveChild(item: NavItem): boolean {
-    return item.children.some(
-        child =>
-            isActiveItem(child.url) ||
-            hasActiveChild(child)
-    );
 }
 
 export function isInBreadCrumb(item: NavItem): boolean {
-    return isActiveItem(item.url) ||
-        hasActiveChild(item);
+    return isActiveItem(item.url) || item.children.some(isInBreadCrumb);
 }

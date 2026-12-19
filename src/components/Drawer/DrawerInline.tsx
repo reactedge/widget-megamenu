@@ -1,12 +1,14 @@
 import {useEffect} from "react";
 
 interface DrawerInlineProps {
+    id: string;
     isOpen: boolean;
     onClose: () => void;
     children: React.ReactNode;
 }
 
 export const DrawerInline: React.FC<DrawerInlineProps> = ({
+    id,
     isOpen,
     onClose,
     children,
@@ -33,7 +35,9 @@ export const DrawerInline: React.FC<DrawerInlineProps> = ({
             />
 
             <aside
-                className={`drawer drawer ${isOpen ? "is-open" : ""}`}
+                id={id}
+                inert={!isOpen}
+                className={`drawer ${isOpen ? "is-open" : ""}`}
             >
                 {children}
             </aside>

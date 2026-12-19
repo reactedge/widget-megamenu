@@ -1,3 +1,4 @@
+import {isActiveItem} from "../../lib/url.ts";
 import type {NavItem} from "../../domain/megamenu.types.ts";
 
 type MenuTileProps = {
@@ -8,6 +9,7 @@ export function MenuTile({ item }: MenuTileProps) {
     return (
         <a
             href={item.url}
+            aria-current={isActiveItem(item.url) ? "page" : undefined}
             className="menu-tile"
         >
             {item.image && (

@@ -11,7 +11,7 @@ export function MenuLevelTwo({label, children}: MenuProps) {
 
     return (
         <div className="megamenu-col">
-            <div className="megamenu-col__title">
+            <div className="megamenu-col__title" role="heading" aria-level={2}>
                 {label}
             </div>
 

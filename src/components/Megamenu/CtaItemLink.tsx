@@ -1,3 +1,4 @@
+import {isActiveItem} from "../../lib/url.ts";
 import {renderIcon} from "./Icon.tsx";
 
 interface CtaLinkProps {
@@ -10,6 +11,7 @@ export function CtaItemLink({ url, label, icon }: CtaLinkProps) {
     return (
         <a
             href={url}
+            aria-current={isActiveItem(url) ? "page" : undefined}
             className="cta-link"
         >
             <span className="cta-link__label">{label}</span>
