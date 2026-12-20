@@ -24,18 +24,6 @@ export type MegaMenuProps = {
     theme: MegaMenuSettingsConfig | undefined
 };
 
-export type NavItem = {
-    id: string
-    label: string
-    url: string
-    image: string | null
-    children: NavItem[]
-    meta?: {
-        type?: "link" | "cta" | "banner" | undefined
-        icon?: "arrow" | "external" | undefined
-    }
-}
-
 export type DropdownImage = {
     src: string;
     alt: string;
