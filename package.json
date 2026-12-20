@@ -1,7 +1,7 @@
 {
   "name": "widget-megamenu",
   "private": true,
-  "version": "1.0.6",
+  "version": "2.0.0",
   "description": "ReactEdge MegaMenu widget",
   "type": "module",
   "scripts": {
