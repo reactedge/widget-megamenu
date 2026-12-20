@@ -1,16 +1,18 @@
-import {isInBreadCrumb} from "../lib/url.ts";
+import {isActiveItem, isInBreadCrumb} from "../lib/url.ts";
 import type {NavItem} from "../domain/megamenu.types.ts";
 
 interface ParentMenuItemProps {
     isActive: boolean;
     item: NavItem;
+    onToggle?: (() => void) | undefined;
     hasSubmenu: boolean
 }
 
 export function ParentMenuItem({
     item,
     isActive,
-    hasSubmenu
+    hasSubmenu,
+    onToggle
 }: ParentMenuItemProps) {
     const isBreadcrumb = isInBreadCrumb(item);
 
@@ -40,11 +42,16 @@ export function ParentMenuItem({
             <a
                 href={item.url}
                 className="parent-link"
+                aria-current={isActiveItem(item.url) ? "page" : undefined}
             >
                 {label}
             </a>
         );
     }
 
-    return <div className="parent-item">{label}</div>;
+    return (
+        <button type="button" className="parent-item" aria-expanded={isActive} onClick={onToggle}>
+            {label}
+        </button>
+    );
 }

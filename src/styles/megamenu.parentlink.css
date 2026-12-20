@@ -39,3 +39,15 @@
         padding: 0;
     }
 }
+button.parent-item {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    text-align: inherit;
+}
+
+.menu-tile[aria-current="page"],
+.cta-link[aria-current="page"] {
+    text-decoration: underline;
+}

@@ -9,6 +9,7 @@ type MenuItemProps = {
     isActive?: boolean;
     isParent?: boolean;
     hasSubmenu?: boolean;
+    onToggle?: () => void;
 };
 
 export function MenuItem(props: MenuItemProps) {
@@ -23,7 +24,7 @@ export function MenuItem(props: MenuItemProps) {
 
     // Parent with children
     if (isParent) {
-        return <ParentMenuItem item={item} isActive={isActive || false} hasSubmenu={hasSubmenu || false} />;
+        return <ParentMenuItem item={item} isActive={isActive || false} hasSubmenu={hasSubmenu || false} onToggle={props.onToggle} />;
     }
 
     // Leaf
